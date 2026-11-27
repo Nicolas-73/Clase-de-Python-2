@@ -13,13 +13,14 @@ class PedidosList(Resource):
 
         for elmt in pedidos:
             formato = {
-                "id_pedido": elmt.id_pedido,
-                "cantidad": elmt.cantidad,
-                "total": elmt.total,
-                "id_cliente": elmt.id_cliente,
-                "id_plato": elmt.id_plato
+                "id_pedido": elmt[0].id_pedido,
+                "cantidad": elmt[0].cantidad,
+                "total": elmt[0].total,
+                "cliente": {
+                    "id_cliente": elmt[0].id_cliente,
+                    "nombre": elmt[1]
+                },
             }
 
-        return {
-            "msg": "Respuesta exitosa"
-        }
+            resultado_formateado.append(formato)
+        return resultado_formateado
